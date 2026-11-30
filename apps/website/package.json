@@ -22,11 +22,11 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.157",
+    "@iconify-json/lucide": "^1.2.160",
     "@nuxt/content": "3.17.0",
-    "@nuxt/ui": "4.13.0",
-    "@nuxtjs/i18n": "10.6.0",
-    "nuxt": "4.6.4",
+    "@nuxt/ui": "4.13.1",
+    "@nuxtjs/i18n": "10.7.0",
+    "nuxt": "4.7.0",
     "shiki": "^4.6.0",
     "tailwindcss": "^4.3.5"
   },
@@ -34,11 +34,11 @@
     "@changesets/cli": "3.0.3",
     "@nuxt/eslint": "^1.15.0",
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "eslint": "^10.15.0",
     "prettier": "^3.10.1",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.1.0",
     "deepmerge": "file:vendor/deepmerge"
   },
