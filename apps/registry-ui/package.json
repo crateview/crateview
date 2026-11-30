@@ -26,12 +26,12 @@
     "test:auth:image": "node tests/accounts-image-integration.mjs"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.157",
-    "@nuxt/ui": "4.13.0",
-    "@nuxtjs/i18n": "10.6.0",
+    "@iconify-json/lucide": "^1.2.160",
+    "@nuxt/ui": "4.13.1",
+    "@nuxtjs/i18n": "10.7.0",
     "bcryptjs": "^3.0.3",
     "markdown-it": "^15.0.3",
-    "nuxt": "4.6.4",
+    "nuxt": "4.7.0",
     "shiki": "^4.6.0",
     "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
@@ -41,14 +41,14 @@
     "@nuxt/eslint": "^1.15.0",
     "@playwright/test": "^1.65.1",
     "@types/markdown-it": "^14.1.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "deepmerge": "file:vendor/deepmerge",
     "eslint": "^10.15.0",
     "prettier": "^3.10.1",
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.1.0"
   },
   "description": "A modern, themeable web UI for Docker and OCI container registries.",
