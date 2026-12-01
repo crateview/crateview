@@ -71,7 +71,7 @@
   "overrides": {
     "picomatch@2": "file:vendor/crateview-picomatch-hardened-2.3.2.tgz",
     "picomatch@4": "file:vendor/crateview-picomatch-hardened-4.0.7.tgz",
-    "minimatch": "^11.0.3",
+    "minimatch": "^11.0.10",
     "glob": "^14.0.3",
     "esbuild": "^0.28.2",
     "deepmerge": "$deepmerge"
