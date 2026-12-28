@@ -42,7 +42,7 @@
     "vue-tsc": "^3.4.5",
     "deepmerge": "file:vendor/deepmerge"
   },
-  "version": "0.4.12",
+  "version": "0.4.13",
   "engines": {
     "node": ">=26.13.0 <27"
   },

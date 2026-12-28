@@ -1,5 +1,11 @@
 # @crateview/website
 
+## 0.4.13
+
+### Patch Changes
+
+- 6ba08e6: Publish documentation and verified captures for registry UI v0.9.1.
+
 ## 0.4.12
 
 ### Patch Changes
