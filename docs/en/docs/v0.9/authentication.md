@@ -58,7 +58,7 @@ An independent auth/management service supports account creation and own-passwor
 
 Explicitly enable `NUXT_AUTH_MODE=htpasswd` or `token` and configure the internal `NUXT_AUTH_SERVICE_URL` and server-only `NUXT_AUTH_SERVICE_SECRET`. Token mode additionally requires `NUXT_AUTH_TOKEN_REALM` to match the public token endpoint exactly. Anonymous registries and external token services do not support local account management. Repository grants are managed through the auth CLI; the UI displays them read-only.
 
-See the [account service guide](https://github.com/crateview/crateview/blob/2ffd4d7ab7b86bf09194cadea65f7abf07ec5154/auth/README.md) for Compose overlays, setup, migration and CLI commands. Route public Docker access directly to the registry independently of the UI. Previously issued tokens remain valid for up to five minutes after password changes or permission revocation.
+See the [account service guide](https://github.com/crateview/crateview/blob/de0a52f0747e8e3b914c64c649e56e6a687f7e91/auth/README.md) for Compose overlays, setup, migration and CLI commands. Route public Docker access directly to the registry independently of the UI. Previously issued tokens remain valid for up to five minutes after password changes or permission revocation.
 
 Administration groups Settings and Users. The account menu also offers language and theme selection. Account changes your own password after confirming the current password. Users lists accounts and creates them only when the server allowlist permits it; token grants are read-only. New accounts require a password of at least 12 characters and at most 72 UTF-8 bytes. New token accounts start without repository access.
 

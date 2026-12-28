@@ -36,7 +36,7 @@ NUXT_SESSION_PASSWORD=REPLACE_WITH_GENERATED_SECRET
 ```yaml
 services:
   frontend:
-    image: ghcr.io/crateview/registry-ui:${CRATEVIEW_VERSION:-v0.9.0}
+    image: ghcr.io/crateview/registry-ui:${CRATEVIEW_VERSION:-v0.9.1}
     ports:
       - "127.0.0.1:3000:3000"
     environment:
@@ -71,7 +71,7 @@ services:
       - registry-data:/var/lib/registry
     restart: unless-stopped
   frontend:
-    image: ghcr.io/crateview/registry-ui:${CRATEVIEW_VERSION:-v0.9.0}
+    image: ghcr.io/crateview/registry-ui:${CRATEVIEW_VERSION:-v0.9.1}
     ports:
       - "127.0.0.1:3000:3000"
     environment:
@@ -154,7 +154,7 @@ services:
       - ./auth:/auth:ro
     restart: unless-stopped
   frontend:
-    image: ghcr.io/crateview/registry-ui:${CRATEVIEW_VERSION:-v0.9.0}
+    image: ghcr.io/crateview/registry-ui:${CRATEVIEW_VERSION:-v0.9.1}
     environment:
       NUXT_REGISTRY_UPSTREAM: http://registry:5000
       NUXT_SESSION_PASSWORD: ${NUXT_SESSION_PASSWORD:?Set NUXT_SESSION_PASSWORD}
@@ -200,7 +200,7 @@ docker pull registry.example.com/alpine:latest
 ```sh
 git clone https://github.com/crateview/crateview.git
 cd crateview/apps/registry-ui
-git checkout 2ffd4d7ab7b86bf09194cadea65f7abf07ec5154
+git checkout de0a52f0747e8e3b914c64c649e56e6a687f7e91
 npm ci
 cp .env.example .env
 ```
@@ -237,7 +237,7 @@ NUXT_REGISTRY_UPSTREAM=http://127.0.0.1:5000 HOST=127.0.0.1 PORT=3000 npm start
 ```sh
 git clone https://github.com/crateview/crateview.git
 cd crateview/apps/registry-ui
-git checkout 2ffd4d7ab7b86bf09194cadea65f7abf07ec5154
+git checkout de0a52f0747e8e3b914c64c649e56e6a687f7e91
 docker compose -f compose.yaml -f compose.build.yaml up --build -d
 ```
 

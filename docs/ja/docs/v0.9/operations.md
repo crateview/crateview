@@ -48,7 +48,7 @@ docker compose pull frontend
 docker compose up -d --no-deps frontend
 ```
 
-たとえば、初期リリースでは `CRATEVIEW_VERSION=v0.9.0` が使用されます。ロールバックするには、前のタグを復元し、これらのコマンドを繰り返します。ランタイム環境と `registry-data` ボリュームを保持します。 `docker compose down --volumes` は実行しないでください。ソース ビルドは、`compose.build.yaml` を通じて引き続き利用できます。
+たとえば、初期リリースでは `CRATEVIEW_VERSION=v0.9.1` が使用されます。ロールバックするには、前のタグを復元し、これらのコマンドを繰り返します。ランタイム環境と `registry-data` ボリュームを保持します。 `docker compose down --volumes` は実行しないでください。ソース ビルドは、`compose.build.yaml` を通じて引き続き利用できます。
 
 dependabot は、依存関係の更新を提案するようにソース リポジトリで構成されています。セルフホスト型の展開は自動的にアップグレードされません。アップグレード後に、レジストリの接続、サインイン、および影響を受けるアクションを再テストします。
 

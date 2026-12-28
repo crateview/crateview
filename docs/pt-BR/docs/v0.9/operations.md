@@ -48,7 +48,7 @@ docker compose pull frontend
 docker compose up -d --no-deps frontend
 ```
 
-Por exemplo, a versão inicial usa `CRATEVIEW_VERSION=v0.9.0`. Para reverter, restaure a tag anterior e repita esses comandos. Mantenha o ambiente de tempo de execução e o volume `registry-data`; não execute `docker compose down --volumes`. As compilações de origem permanecem disponíveis por meio de `compose.build.yaml`.
+Por exemplo, a versão inicial usa `CRATEVIEW_VERSION=v0.9.1`. Para reverter, restaure a tag anterior e repita esses comandos. Mantenha o ambiente de tempo de execução e o volume `registry-data`; não execute `docker compose down --volumes`. As compilações de origem permanecem disponíveis por meio de `compose.build.yaml`.
 
 O Dependabot é configurado no repositório de origem para propor atualizações de dependências; ele não atualiza sua implantação auto-hospedada automaticamente. Teste novamente a conectividade do registro, o login e as ações afetadas após uma atualização.
 

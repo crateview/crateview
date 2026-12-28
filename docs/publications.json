@@ -48,5 +48,14 @@
     "imageDigest": "sha256:639a76228b953ae565b8bafd55d29b9eb79d2fc6e1e3ec9dd24f57e4ea62f90a",
     "capture": "images/docs/v0.9/capture.json",
     "websiteVersion": "0.4.12"
+  },
+  "v0.9.1": {
+    "schema": 2,
+    "tag": "v0.9.1",
+    "registryRevision": "de0a52f0747e8e3b914c64c649e56e6a687f7e91",
+    "docsRevision": "de0a52f0747e8e3b914c64c649e56e6a687f7e91",
+    "docsPath": "docs",
+    "imageDigest": "sha256:4a837ce629372e865ffe7af8a144cd2af58d7eb3ddeed78d437c309961b65873",
+    "capture": "images/docs/v0.9/capture.json"
   }
 }
