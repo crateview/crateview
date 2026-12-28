@@ -1,5 +1,11 @@
 # @crateview/registry-ui
 
+## 0.9.1
+
+### Patch Changes
+
+- fe25b1f: Update dependencies and Node.js to 26.15.1, including security fixes for vite, tar, vue-i18n, cross-spawn, ws, and minimatch.
+
 ## 0.9.0
 
 ### Minor Changes

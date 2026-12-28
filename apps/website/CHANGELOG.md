@@ -1,5 +1,12 @@
 # @crateview/website
 
+## 0.4.12
+
+### Patch Changes
+
+- fb548c9: Publish documentation and verified captures for registry UI v0.9.0.
+- fe25b1f: Update dependencies and Node.js to 26.15.1, including security fixes for vite, tar, vue-i18n, cross-spawn, ws, and minimatch.
+
 ## 0.4.11
 
 ### Patch Changes
