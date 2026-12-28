@@ -41,7 +41,7 @@ describe('syntax highlighting', () => {
   it('preserves empty input, whitespace and long lines', () => {
     for (const code of ['', '  leading\n\ntrailing  \n', 'x'.repeat(10000)]) {
       const html = highlightCode(highlighter, code, 'bash')
-      expect(html.replace(/<[^>]*>/g, '')).toBe(code)
+      expect(Array.from(html.matchAll(/>([^<]*)/g), ([, text]) => text).join('')).toBe(code)
     }
   })
 })
