@@ -1,4 +1,4 @@
-FROM node:26.13.1-alpine AS build
+FROM node:26.15.1-alpine AS build
 WORKDIR /repo/apps/website
 COPY apps/website/package.json apps/website/package-lock.json ./
 COPY apps/website/vendor ./vendor
@@ -7,7 +7,7 @@ COPY apps/website/ ./
 COPY docs/ /repo/docs/
 RUN npm run postinstall && npm run build
 
-FROM node:26.13.1-alpine
+FROM node:26.15.1-alpine
 LABEL org.opencontainers.image.source="https://github.com/crateview/crateview"
 RUN apk add --no-cache "zlib>=1.4-r0" \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
