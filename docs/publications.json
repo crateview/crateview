@@ -56,6 +56,7 @@
     "docsRevision": "de0a52f0747e8e3b914c64c649e56e6a687f7e91",
     "docsPath": "docs",
     "imageDigest": "sha256:4a837ce629372e865ffe7af8a144cd2af58d7eb3ddeed78d437c309961b65873",
-    "capture": "images/docs/v0.9/capture.json"
+    "capture": "images/docs/v0.9/capture.json",
+    "websiteVersion": "0.4.13"
   }
 }
