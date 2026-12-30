@@ -72,6 +72,26 @@ async function start(base, overrides = {}) {
   }
   throw new Error(`Production server did not start: ${output}`);
 }
+/** Chromium can acknowledge offline emulation before it affects worker requests, so wait until both targets observe it. */
+async function setOffline(context, page, server, offline) {
+  await context.setOffline(offline);
+  const [worker] = context.serviceWorkers();
+  assert.ok(worker, 'Service worker must be running');
+  for (const target of [worker, page]) {
+    await expect
+      .poll(() =>
+        target.evaluate(
+          (url) =>
+            fetch(url, { cache: 'no-store' }).then(
+              () => false,
+              () => true,
+            ),
+          server.url + 'manifest.webmanifest',
+        ),
+      )
+      .toBe(offline);
+  }
+}
 async function verifyOffline(page, context, server, base, files) {
   const workerResponse = await fetch(server.url + 'sw.js');
   assert.match(workerResponse.headers.get('content-type'), /application\/javascript/);
@@ -124,7 +144,7 @@ async function verifyOffline(page, context, server, base, files) {
     await context.addCookies([{ name: 'registry-ui-language', value: scenario.language, url: server.url }]);
     await page.setViewportSize({ width: scenario.width, height: scenario.height });
     await page.emulateMedia({ colorScheme: scenario.theme });
-    await context.setOffline(true);
+    await setOffline(context, page, server, true);
     const response = await page.goto(target);
     assert.equal(response.status(), 503);
     await expect(page.locator('h1')).toHaveText(scenario.title);
@@ -159,14 +179,14 @@ async function verifyOffline(page, context, server, base, files) {
         fullPage: true,
       });
     }
-    await context.setOffline(false);
+    await setOffline(context, page, server, false);
     await Promise.all([page.waitForNavigation(), page.keyboard.press('Enter')]);
     assert.equal(page.url(), target);
     await expect(page.locator('html')).toHaveAttribute('lang', scenario.language);
     await expect(page.locator('#retry')).toHaveCount(0);
   }
   // The offline document must also work when starting a new tab under an existing worker scope.
-  await context.setOffline(true);
+  await setOffline(context, page, server, true);
   const freshPage = await context.newPage();
   await freshPage.goto(target);
   await expect(freshPage.locator('h1')).toHaveText('أنت غير متصل بالإنترنت');
@@ -176,7 +196,7 @@ async function verifyOffline(page, context, server, base, files) {
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('h1')).toHaveText('You are offline');
-  await context.setOffline(false);
+  await setOffline(context, page, server, false);
 }
 try {
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE });
